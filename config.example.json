@@ -1,6 +1,6 @@
 {
-  "app_token": "JSESSIONID=4fd79072-7b83-4d35-8dcb-bc5c0e8aaab3; UID=mhrz6c04277747c1a213bb688ee8dd1e; Comment=SessionServer-unity; Path=/;HTTPOnly; ticketID=SuZhou; Secure",
-  "phone": "15026649492",
+  "app_token": "JSESSIONID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx; UID=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; Comment=SessionServer-unity; Path=/;HTTPOnly; ticketID=SuZhou; Secure",
+  "phone": "15000000000",
   "coc3_ticket": "JSESSIONID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx; UID=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; Comment=SessionServer-unity; Path=/;HTTPOnly; ticketID=SuZhou; Secure",
   "province_code": "210",
   "city_code": "021",
