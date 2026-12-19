@@ -1,8 +1,10 @@
 name: cmcc
 
 # 全部 cron 用 UTC，注释里标北京时间的对应值。
-# 无需保活：app_token 会话闲置被回收时，脚本用 autoLogin 现签新会话自动恢复（见 README「自动恢复」），
-# 故 Actions 的 cron 精度不影响可用性。Actions 只保留各定时业务 job。
+# app_token 会话闲置被回收时，脚本优先用缓存的账号级 jwt 免票据续期；
+# jwt 缓存必须跨 Actions 运行持久化，否则每次都是全新 runner、缓存文件丢失，
+# 只能回落 app_token → autoLogin，而 autoLogin 的 213245 需 App 内重新登录。
+# 故每个 job 都恢复/保存 .cmcc_jwt_cache_*.json（见下方 cache 步骤）。
 #   23 0         每日签到 + 领奖
 #   17 1         周三充值日（北京 09:17，秒杀 08:00 场已过，只做任务与拼图）
 #   17 1 * * 1   评价有礼（每周一北京 09:17，按周幂等）
@@ -52,6 +54,11 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
+      - name: 恢复 jwt 凭证缓存
+        uses: actions/cache@v4
+        with:
+          path: .cmcc_jwt_cache_*.json
+          key: cmcc-jwt-v1
       - run: pip install -q -r requirements.txt
       - name: 凭证预检
         run: |
@@ -72,6 +79,11 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
+      - name: 恢复 jwt 凭证缓存
+        uses: actions/cache@v4
+        with:
+          path: .cmcc_jwt_cache_*.json
+          key: cmcc-jwt-v1
       - run: pip install -q -r requirements.txt
       - run: python cmcc_wed.py
 
@@ -85,6 +97,11 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
+      - name: 恢复 jwt 凭证缓存
+        uses: actions/cache@v4
+        with:
+          path: .cmcc_jwt_cache_*.json
+          key: cmcc-jwt-v1
       - run: pip install -q -r requirements.txt
       - run: python cmcc_rate.py --exchange
 
@@ -98,6 +115,11 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
+      - name: 恢复 jwt 凭证缓存
+        uses: actions/cache@v4
+        with:
+          path: .cmcc_jwt_cache_*.json
+          key: cmcc-jwt-v1
       - run: pip install -q -r requirements.txt
       - run: python cmcc_gold.py
 
@@ -111,6 +133,11 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
+      - name: 恢复 jwt 凭证缓存
+        uses: actions/cache@v4
+        with:
+          path: .cmcc_jwt_cache_*.json
+          key: cmcc-jwt-v1
       - run: pip install -q -r requirements.txt
       # 无场次的非活动日会退出 1，属预期，不让整个 workflow 变红
       - run: python cmcc_seckill.py
