@@ -67,6 +67,17 @@ jobs:
             exit 1
           fi
           echo "凭证已配置：token ${#CMCC_APP_TOKEN} 字符，手机尾号 ${CMCC_PHONE: -4}"
+      # --seed 依赖的 cmcc_seed.SeedConfig 会硬读 config.json，而 CI 凭证全走环境变量，
+      # 没有该文件 → exit 1。此处用 phone 生成最小占位文件（其余凭证 env 优先，
+      # 不受影响），seed 即可用 CMCC_SESSION_TEMPLATE 自动现签 coc3_ticket。
+      - name: 生成 --seed 所需占位 config.json
+        run: |
+          python3 - <<'PY'
+          import json, os
+          with open("config.json", "w", encoding="utf-8") as f:
+              json.dump({"phone": os.environ["CMCC_PHONE"]}, f, ensure_ascii=False)
+          print("占位 config.json 已生成，phone=%s" % os.environ["CMCC_PHONE"][-4:])
+          PY
       - run: python cmcc_sign.py --tasks --games --seed --wed --gold --delay 600
 
   wed:
